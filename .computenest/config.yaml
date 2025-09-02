@@ -193,29 +193,22 @@ Service:
 Artifact:
   EcsImage:
     ArtifactType: EcsImage
-    ArtifactName: wusuo
+    ArtifactName: wusuo-wennian-test
     Description: Enshrouded_image
-    ArtifactProperty:
-      RegionId: ${ImageBuilder.EcsImage.RegionId}
-      ImageId: ${ImageBuilder.EcsImage.SourceImageId}
-ImageBuilder:
-  EcsImage:
-    RegionId: cn-heyuan
-    SourceImageId: m-f8z3t8e3rsgpznaoc232
-    SystemDiskSize: 100
-    InstanceType: ecs.g7.large
-    InternetMaxBandwidthOut: 100
-    CommandType: RunPowerShellScript
-    Timeout: 10800
-    CommandContent: |-
-      $TaskName = "EnshroudedServerAutoStart"
-      $ProcessName = "enshrouded_server"
+    ArtifactBuildProperty:
+      RegionId: ap-southeast-1
+      SourceImageId: m-t4nawtjs7fz7b2o6pcd9
+      SystemDiskSize: 100
+      CommandType: RunPowerShellScript
+      CommandContent: |-
+        $TaskName = "EnshroudedServerAutoStart"
+        $ProcessName = "enshrouded_server"
 
-      if (Get-Process -Name $ProcessName -ErrorAction SilentlyContinue) {
-        Stop-Process -Name $ProcessName -Force
-        Start-Sleep -Seconds 1
-      }
-      Start-Process "C:\Program Files\EnshroudedServer\steam\steamcmd.exe" -ArgumentList "+login anonymous +app_update 2278520 validate +quit" -Wait
+        if (Get-Process -Name $ProcessName -ErrorAction SilentlyContinue) {
+          Stop-Process -Name $ProcessName -Force
+          Start-Sleep -Seconds 1
+        }
+        Start-Process "C:\Program Files\EnshroudedServer\steam\steamcmd.exe" -ArgumentList "+login anonymous +app_update 2278520 validate +quit" -Wait
 
-      Start-ScheduledTask -TaskName $TaskName
-      Get-ScheduledTask -TaskName $TaskName
+        Start-ScheduledTask -TaskName $TaskName
+        Get-ScheduledTask -TaskName $TaskName
